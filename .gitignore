@@ -6,7 +6,6 @@
 dist/
 build/
 *.dist
-.vercel/
 
 # Environment variables
 .env
@@ -117,3 +116,6 @@ client/public/__manus__/version.json
 
 #Ignore editor AI rules
 .github/instructions/codacy.instructions.md
+
+# Vercel local project metadata
+.vercel
