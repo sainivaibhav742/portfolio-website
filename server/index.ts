@@ -18,8 +18,10 @@ async function startServer() {
 
   app.use(express.static(staticPath));
 
-  // Handle client-side routing - serve index.html for all routes
-  app.get("*", (_req, res) => {
+  // Handle client-side routing - serve index.html for all GET routes.
+  // Using middleware instead of a "*" route keeps this compatible with Express 5.
+  app.use((req, res, next) => {
+    if (req.method !== "GET") return next();
     res.sendFile(path.join(staticPath, "index.html"));
   });
 

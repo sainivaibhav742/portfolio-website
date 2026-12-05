@@ -1,5 +1,5 @@
 /* SOCIALMOON / ORBITAL FIELD NOTES — this page presents founder authority as a trajectory of companies, systems, and honest field reports; never as a generic developer card grid. */
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type AnchorHTMLAttributes, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Activity,
@@ -8,24 +8,19 @@ import {
   Bot,
   Code2,
   ExternalLink,
-  Github,
-  HeartPulse,
-  Linkedin,
   Mail,
   Menu,
-  Rocket,
-  Sparkles,
   Terminal,
   Workflow,
   X,
 } from "lucide-react";
+import { BrandAlliance, SocialmoonLogo, SocialmoonMark } from "@/components/brand/Brand";
 
 const assets = {
-  mark: "/socialmoon-mark.png",
-  hero: "/socialmoon-hero-orbit.png",
-  socialmoon: "/socialmoon-case-study-aurora.png",
-  bpolytix: "/socialmoon-case-study-grid.png",
-  openSource: "/socialmoon-case-study-lattice.png",
+  hero: "/socialmoon-hero-orbit.webp",
+  socialmoon: "/socialmoon-case-study-aurora.webp",
+  bpolytix: "/socialmoon-case-study-grid.webp",
+  openSource: "/socialmoon-case-study-lattice.webp",
   portrait: "/vaibhav-founder-portrait.jpg",
 };
 
@@ -145,12 +140,30 @@ function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; 
   );
 }
 
-function ExternalAnchor({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
+function ExternalAnchor({
+  href,
+  children,
+  className = "",
+  ...props
+}: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
   const external = href.startsWith("http") || href.startsWith("mailto:");
   return (
-    <a className={className} href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
+    <a
+      {...props}
+      className={className}
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener" } : {})}
+    >
       {children}
     </a>
+  );
+}
+
+function LinkedInIcon({ size = 14 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+    </svg>
   );
 }
 
@@ -173,9 +186,9 @@ export default function Home() {
 
       <header className={`topline ${isScrolled ? "is-scrolled" : ""}`}>
         <div className="sm-wrap topline-inner">
-          <a className="brand-lockup" href="#top" aria-label="Socialmoon field notes home">
-            <img src={assets.mark} alt="Socialmoon orbit mark" />
-            <span>VAIBHAV<small>FIELD NOTES / V.S.</small></span>
+          <a className="brand-lockup" href="#top" aria-label="Vaibhav Saini — SocialMoon field notes home">
+            <SocialmoonMark className="brand-mark" label="SocialMoon" />
+            <span>VAIBHAV<small>SOCIALMOON / FIELD NOTES</small></span>
           </a>
           <nav className="top-nav" aria-label="Primary navigation">
             <a href="#companies">Companies</a>
@@ -213,11 +226,11 @@ export default function Home() {
                 <a href="#work" className="sm-button">Explore selected work <ArrowRight size={15} /></a>
                 <a href="mailto:sainivaibhav742@gmail.com?subject=Investor%20or%20partner%20conversation" className="sm-button secondary">Partner / investor conversation <ArrowUpRight size={14} /></a>
               </div>
-              <div className="hero-footnote"><span>PRODUCT + AUTOMATION</span><span>BUILDING IN PUBLIC</span><span>2025—NOW</span></div>
+              <div className="hero-footnote"><span>PRODUCT + AUTOMATION</span><span>BUILDING IN PUBLIC</span><ExternalAnchor href="https://www.socialmoon.in/">SOCIALMOON.IN</ExternalAnchor><span>2025—NOW</span></div>
             </Reveal>
             <Reveal delay={0.12}>
               <div className="hero-art" aria-label="Abstract Socialmoon orbit artwork">
-                <div className="art-tag">SIGNAL / 001</div>
+                <div className="art-tag"><SocialmoonMark className="art-tag-mark" /><span>SOCIALMOON / SIGNAL 001</span></div>
                 <div className="art-frame"><img src={assets.hero} alt="Abstract cobalt moon and orbital framework" /></div>
                 <div className="art-index">SOCIALMOON / ORBITAL STUDY</div>
               </div>
@@ -251,7 +264,7 @@ export default function Home() {
               {companies.map((company, index) => (
                 <Reveal key={company.name} delay={index * 0.07}>
                   <article className={`company-card ${company.featured ? "featured" : ""}`}>
-                    <div className="card-number"><span>{company.number}</span>{company.featured ? <Sparkles size={16} /> : <Activity size={15} />}</div>
+                    <div className="card-number"><span>{company.number}</span>{company.featured ? <SocialmoonMark className="company-mark" /> : <Activity size={15} />}</div>
                     <h3>{company.name}</h3>
                     <p>{company.description}</p>
                     <span className="company-meta">{company.meta}</span>
@@ -260,6 +273,19 @@ export default function Home() {
                 </Reveal>
               ))}
             </div>
+
+            <Reveal className="ecosystem">
+              <div className="ecosystem-copy">
+                <div className="field-label"><span className="signal" /> Shared operating system</div>
+                <h3>The studio behind the operators.</h3>
+                <p>BPOlytix runs on the growth, web, and automation systems designed at SocialMoon. Two brands, one operating standard—and a direct line back to the people who build the machinery.</p>
+                <ExternalAnchor href="https://www.socialmoon.in/" className="ecosystem-link">socialmoon.in <ArrowUpRight size={14} /></ExternalAnchor>
+              </div>
+              <div className="ecosystem-brand">
+                <BrandAlliance tone="dark" />
+                <span className="ecosystem-index">ECOSYSTEM / 01—02 · LUCKNOW, IN</span>
+              </div>
+            </Reveal>
           </div>
         </section>
 
@@ -299,7 +325,7 @@ export default function Home() {
               </div>
             </Reveal>
             <div className="reports">
-              {reports.map((report, index) => <Reveal key={report.title} delay={index * 0.07}><ExternalAnchor href={report.href} className={`report ${index === 0 ? "report-major" : "report-support"}`}><img src={report.image} alt="" /><div className="report-content"><div className="report-meta"><span>{report.type}</span><ArrowUpRight size={14} /></div><h3>{report.title}</h3><p>{report.copy}</p><span className="report-link">View source <ArrowRight size={13} /></span></div></ExternalAnchor></Reveal>)}
+              {reports.map((report, index) => <Reveal key={report.title} delay={index * 0.07}><ExternalAnchor href={report.href} className={`report ${index === 0 ? "report-major" : "report-support"}`}><img src={report.image} alt="" />{index === 0 && <SocialmoonMark className="report-stamp" label="SocialMoon" />}<div className="report-content"><div className="report-meta"><span>{report.type}</span><ArrowUpRight size={14} /></div><h3>{report.title}</h3><p>{report.copy}</p><span className="report-link">View source <ArrowRight size={13} /></span></div></ExternalAnchor></Reveal>)}
             </div>
 
             <Reveal className="work-index">
@@ -350,16 +376,28 @@ export default function Home() {
         <div className="sm-wrap">
           <div className="contact-layout">
             <Reveal>
-              <span className="contact-channel">DIRECT TRANSMISSION / CHANNEL 06</span>
+              <span className="contact-channel">CHANNEL 06 / OPEN</span>
               <div className="field-label"><span className="signal" /> Direct transmission / open channel</div>
               <h2 id="contact-heading" className="contact-title">Building a high-leverage workflow?</h2>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="contact-copy">I’m open to thoughtful conversations with founders, operators, partners, and investors working on products or systems where technical clarity can change the outcome.</p>
-              <div className="contact-actions"><a className="sm-button" href="mailto:sainivaibhav742@gmail.com?subject=Building%20something%20together"><Mail size={14} /> Email Vaibhav</a><ExternalAnchor href="https://www.linkedin.com/in/sainivaibhav742" className="sm-button secondary"><Linkedin size={14} /> LinkedIn</ExternalAnchor></div>
+              <div className="contact-actions"><a className="sm-button" href="mailto:sainivaibhav742@gmail.com?subject=Building%20something%20together"><Mail size={14} /> Email Vaibhav</a><ExternalAnchor href="https://www.linkedin.com/in/sainivaibhav742" className="sm-button secondary"><LinkedInIcon size={14} /> LinkedIn</ExternalAnchor></div>
             </Reveal>
           </div>
-          <div className="contact-foot"><span>© {new Date().getFullYear()} VAIBHAV SAINI / SOCIALMOON FIELD NOTES</span><span><ExternalAnchor href="https://github.com/sainivaibhav742">GitHub</ExternalAnchor> / <ExternalAnchor href="https://twitter.com/sainivaibhav742">X</ExternalAnchor> / <a href="mailto:sainivaibhav742@gmail.com">EMAIL</a></span></div>
+          <div className="contact-signature">
+            <BrandAlliance tone="light" />
+            <p>BPOlytix operates on systems designed, built, and maintained at SocialMoon.</p>
+          </div>
+          <div className="contact-foot">
+            <div className="contact-foot-brand">
+              <ExternalAnchor href="https://www.socialmoon.in/" className="contact-foot-logo" aria-label="SocialMoon website">
+                <SocialmoonLogo tone="dark" className="footer-sm-logo" />
+              </ExternalAnchor>
+              <span>© {new Date().getFullYear()} VAIBHAV SAINI / SOCIALMOON FIELD NOTES</span>
+            </div>
+            <span><ExternalAnchor href="https://www.socialmoon.in/">SocialMoon</ExternalAnchor> / <ExternalAnchor href="https://bpolytix.in">BPOlytix</ExternalAnchor> / <ExternalAnchor href="https://github.com/sainivaibhav742">GitHub</ExternalAnchor> / <ExternalAnchor href="https://twitter.com/sainivaibhav742">X</ExternalAnchor> / <a href="mailto:sainivaibhav742@gmail.com">EMAIL</a></span>
+          </div>
         </div>
       </section>
     </div>

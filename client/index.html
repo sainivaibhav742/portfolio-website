@@ -2,19 +2,89 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#111313" />
-    <meta name="description" content="Vaibhav Saini is a founder, developer, and AI engineer building AI-enabled products, companies, and operating systems in public." />
-    <link rel="icon" type="image/png" href="/socialmoon-mark.png" />
+    <meta
+      name="description"
+      content="Vaibhav Saini — founder, developer, and AI engineer. Co-founder & CTO at SocialMoon, CTO at BPOlytix, building AI-enabled companies and operating systems in public."
+    />
+    <meta name="author" content="Vaibhav Saini" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vaibhav Saini — Founder, SocialMoon · CTO, BPOlytix" />
+    <meta
+      property="og:description"
+      content="Founder, developer, and AI engineer building AI-enabled companies and product systems. Currently building SocialMoon and leading BPOlytix."
+    />
+    <meta property="og:image" content="/brand/og-vaibhav-saini.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Vaibhav Saini / SocialMoon Field Notes" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@sainivaibhav742" />
+    <meta name="twitter:title" content="Vaibhav Saini — Founder, SocialMoon · CTO, BPOlytix" />
+    <meta
+      name="twitter:description"
+      content="Founder, developer, and AI engineer building AI-enabled companies and product systems. Currently building SocialMoon and leading BPOlytix."
+    />
+    <meta name="twitter:image" content="/brand/og-vaibhav-saini.jpg" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <title>Vaibhav Saini — Founder, Developer & AI Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "#vaibhav-saini",
+            "name": "Vaibhav Saini",
+            "givenName": "Vaibhav",
+            "familyName": "Saini",
+            "jobTitle": "Founder, Developer & AI Engineer",
+            "description": "Founder and technical builder working across AI products, automation, and operating systems for early companies.",
+            "worksFor": [
+              { "@id": "https://www.socialmoon.in/#organization" },
+              { "@id": "https://bpolytix.in/#organization" }
+            ],
+            "sameAs": [
+              "https://github.com/sainivaibhav742",
+              "https://www.linkedin.com/in/sainivaibhav742",
+              "https://twitter.com/sainivaibhav742"
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://www.socialmoon.in/#organization",
+            "name": "SocialMoon",
+            "url": "https://www.socialmoon.in/",
+            "description": "A growth and efficiency systems studio for B2B teams, bringing together content growth, lead journeys, websites, automation, and practical AI execution.",
+            "founder": { "@id": "#vaibhav-saini" },
+            "sameAs": ["https://bpolytix.in/"]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://bpolytix.in/#organization",
+            "name": "BPOlytix",
+            "url": "https://bpolytix.in/",
+            "description": "An operations support venture for teams that need reliable scale across data annotation, backend support, and non-voice customer service. Powered by SocialMoon.",
+            "founder": { "@id": "#vaibhav-saini" },
+            "parentOrganization": { "@id": "https://www.socialmoon.in/#organization" }
+          }
+        ]
+      }
+    </script>
+
+    <title>Vaibhav Saini — Founder, SocialMoon · CTO, BPOlytix</title>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script defer src="%VITE_ANALYTICS_ENDPOINT%/umami" data-website-id="%VITE_ANALYTICS_WEBSITE_ID%"></script>
   </body>
 </html>
-

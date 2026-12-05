@@ -1,0 +1,11 @@
+# Local build output
+/dist/
+
+# Original design sources, not needed for the static build
+/assets/
+
+# Stale Next.js scaffold, superseded by the Vite client
+/.next/
+/src/
+/next.config.ts
+/next-env.d.ts

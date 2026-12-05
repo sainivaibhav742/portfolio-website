@@ -1,23 +1,29 @@
 {
-  "name": "Vaibhav Saini",
-  "short_name": "Vaibhav",
-  "description": "Founder, Developer & AI Engineer building AI products in public.",
+  "name": "Vaibhav Saini — SocialMoon Field Notes",
+  "short_name": "Vaibhav Saini",
+  "description": "Founder & CTO at SocialMoon, CTO at BPOlytix. Field notes on AI products, automation, and company building.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050507",
-  "theme_color": "#6366F1",
+  "background_color": "#111313",
+  "theme_color": "#111313",
   "icons": [
     {
-      "src": "/icon-192x192.png",
+      "src": "/brand/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "/icon-512x512.png",
+      "src": "/brand/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
