@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vaibhav Saini — SocialMoon Field Notes
 
-## Getting Started
+A single-page founder portfolio for **Vaibhav Saini**, built around SocialMoon and BPOlytix. The design is an editorial "orbital field notes" system: ink, bone, cobalt, and vermilion; precise off-axis layouts; motion used only to signal momentum.
 
-First, run the development server:
+## Stack
+
+- **Vite 8** + **React 19**
+- **Tailwind CSS 4** with a custom design system in `client/src/index.css`
+- **Framer Motion** for scroll reveals
+- **wouter** for the minimal client-side route setup
+- **Express** for the optional production static server
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The dev server runs at [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run check   # TypeScript
+npm run build   # client -> dist/public, server -> dist/index.js
+npm start       # serve the production build
+```
 
-## Learn More
+## Project layout
 
-To learn more about Next.js, take a look at the following resources:
+```text
+client/
+  index.html              document metadata, Open Graph, JSON-LD
+  src/
+    App.tsx               route shell and providers
+    pages/Home.tsx        the portfolio page
+    components/brand/     SocialMoon mark, logo, and BPOlytix alliance plate
+    index.css             the full design system
+public/
+  brand/                  processed brand assets, icons, and social card
+  *.webp                  optimized case-study photography
+assets/source/            original full-resolution artwork
+server/index.ts           static production server
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Brand assets
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The supplied SocialMoon and BPOlytix artwork is preserved in `public/brand/`:
 
-## Deploy on Vercel
+- `socialmoon-mark.png` — transparent mark used in the navigation and hero
+- `socialmoon-logo.png` — transparent stacked logo used in the footer
+- `bpolytix-socialmoon-banner.jpg` — combined partnership lockup shown as a brand plate
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The original uploads are kept in `assets/source/` for reference and are not part of the deployed bundle.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy
+
+`vercel.json` is configured for the Vite static build (`dist/public`). Any static host works; `npm run build` is the only required step.

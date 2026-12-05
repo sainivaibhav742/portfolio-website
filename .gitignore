@@ -6,6 +6,7 @@
 dist/
 build/
 *.dist
+.vercel/
 
 # Environment variables
 .env
@@ -85,6 +86,7 @@ jspm_packages/
 
 # Next.js build output
 .next
+next-env.d.ts
 
 # Nuxt.js build / generate output
 .nuxt
@@ -111,3 +113,7 @@ temp/
 # Manus version file (auto-generated, not part of source)
 client/public/__manus__/version.json
 .project-config.json
+
+
+#Ignore editor AI rules
+.github/instructions/codacy.instructions.md
